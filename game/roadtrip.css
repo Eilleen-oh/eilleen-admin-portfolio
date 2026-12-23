@@ -1,0 +1,60 @@
+/* 房车旅行 · Road Trip — 游戏界面样式 */
+.rt-root{position:relative;width:100%;max-width:960px;margin:0 auto;border-radius:20px;overflow:hidden;
+  background:#BFE3F2;box-shadow:0 18px 46px rgba(28,35,66,.18);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.rt-canvas{display:block;width:100%;height:auto}
+
+/* 顶部 HUD */
+.rt-hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;
+  padding:14px 16px;pointer-events:none;font-family:var(--f-body,system-ui)}
+.rt-hud-l{display:flex;align-items:baseline;gap:4px;background:rgba(255,253,249,.9);border-radius:999px;
+  padding:5px 14px;box-shadow:0 4px 14px rgba(28,35,66,.12)}
+.rt-score{font-family:var(--f-display,Georgia,serif);font-size:26px;font-weight:800;color:var(--ink,#1C2342);line-height:1}
+.rt-unit{font-size:11px;color:var(--muted,#636C8C)}
+.rt-hud-r{display:flex;align-items:center;gap:10px}
+.rt-hearts{font-size:19px;letter-spacing:2px;color:#E2434F;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.rt-fuel{display:block;width:88px;height:11px;border-radius:999px;background:rgba(255,253,249,.85);
+  box-shadow:inset 0 0 0 1.5px rgba(28,35,66,.12);overflow:hidden}
+.rt-fuel i{display:block;height:100%;width:100%;border-radius:999px;background:#D6F04F;transition:width .18s linear,background .2s}
+
+/* 声音 / 暂停按钮 */
+.rt-btns{position:absolute;right:14px;top:52px;display:flex;gap:8px}
+.rt-ib{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;font-size:14px;font-weight:700;
+  color:var(--ink,#1C2342);background:rgba(255,253,249,.9);box-shadow:0 4px 12px rgba(28,35,66,.15);
+  display:grid;place-items:center;transition:transform .15s,background .2s}
+.rt-ib:hover{transform:translateY(-2px);background:#fff}
+.rt-ib:active{transform:scale(.92)}
+
+/* 覆盖层卡片 */
+.rt-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:20px;
+  background:rgba(28,35,66,.34);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+.rt-overlay.show{opacity:1;visibility:visible}
+.rt-card{width:min(440px,92%);text-align:center;background:var(--paper,#FFFDF9);border-radius:22px;
+  padding:30px 26px 26px;box-shadow:0 20px 60px rgba(28,35,66,.3);transform:translateY(10px) scale(.98);
+  transition:transform .3s;font-family:var(--f-body,system-ui)}
+.rt-overlay.show .rt-card{transform:none}
+.rt-kicker{font-size:11px;letter-spacing:.28em;font-weight:700;color:var(--accent,#E2434F);margin-bottom:8px}
+.rt-card h3{font-family:var(--f-cn-display,var(--f-display,Georgia,serif));font-size:34px;margin:0 0 12px;color:var(--ink,#1C2342);letter-spacing:.02em}
+.rt-card p{font-size:14px;line-height:1.8;color:var(--muted,#636C8C);margin:0 0 18px}
+.rt-card p b{color:var(--ink,#1C2342)}
+.rt-how{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
+.rt-how span{font-size:12px;background:#F4EEE6;border-radius:999px;padding:6px 12px;color:#4a5170}
+.rt-how b{color:var(--accent,#E2434F)}
+.rt-best{font-size:13px;font-weight:700;color:var(--muted,#636C8C);margin:-6px 0 18px}
+.rt-go{display:inline-block;border:0;cursor:pointer;font-family:var(--f-body,system-ui);
+  background:var(--ink,#1C2342);color:#fff;font-size:15px;font-weight:700;letter-spacing:.03em;
+  padding:12px 30px;border-radius:999px;box-shadow:0 8px 20px rgba(28,35,66,.28);transition:transform .16s,box-shadow .16s}
+.rt-go:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(28,35,66,.34)}
+.rt-go:active{transform:scale(.96)}
+body.night .rt-go{background:var(--lime,#D6F04F);color:var(--ink,#1C2342)}
+
+/* 底部提示 */
+.rt-tip{margin-top:14px;text-align:center;font-size:12.5px;color:var(--muted,#636C8C);font-family:var(--f-body,system-ui)}
+body.night .rt-tip{color:#B9BFD8}
+
+@media(max-width:520px){
+  .rt-score{font-size:22px}
+  .rt-card h3{font-size:28px}
+  .rt-hud{padding:10px 12px}
+  .rt-btns{top:46px;right:10px}
+}
