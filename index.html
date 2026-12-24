@@ -218,7 +218,7 @@ body.flat #gl,body.flat #labels{display:none}
 .letter .hand{font-family:var(--f-hand-cn);font-size:21px}
 .letter .sign{text-align:right;font-family:var(--f-hand);font-size:26px;color:var(--accent)}
 
-/* journey: 上下分板块（目录横排 → 上方 Chapter → 下方 做了什么） */
+/* journey: 上下分板块 + 竖向书脊折痕（左右翻书质感） */
 .book{display:flex;flex-direction:column;gap:14px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .toc .tt{width:100%;font-family:var(--f-hand);font-size:20px;color:var(--accent)}
@@ -226,18 +226,14 @@ body.flat #gl,body.flat #labels{display:none}
 .toc button em{font-style:normal;font-family:var(--f-display);color:var(--muted);font-size:13px}
 .toc button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .toc button.on em{color:var(--lime)}
-.spread{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:20px;background:#fff;box-shadow:0 22px 50px rgba(28,35,66,.14),inset 0 0 0 1px var(--line);perspective:1400px;transform-style:preserve-3d;overflow:hidden}
-.spread::before{display:none}
+.spread{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:20px;background:#fff;box-shadow:0 22px 50px rgba(28,35,66,.14),inset 0 0 0 1px var(--line);perspective:1800px;transform-style:preserve-3d;overflow:hidden}
+.spread::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:40px;translate:-50% 0;background:linear-gradient(90deg,transparent,rgba(28,35,66,.05) 36%,rgba(28,35,66,.14) 50%,rgba(255,255,255,.55) 60%,transparent);pointer-events:none;z-index:3}
+.spread::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(28,35,66,.16) 10%,rgba(28,35,66,.16) 90%,transparent);pointer-events:none;z-index:3}
 .pg{padding:22px 30px 24px;min-width:0;display:flex;flex-direction:column;gap:9px}
-.pg.l{flex-direction:row;align-items:center;justify-content:space-between;gap:18px;background:var(--pgc,#F4EEE6);border-radius:20px 20px 0 0;box-shadow:0 8px 16px -8px rgba(28,35,66,.22)}
+.pg.l{flex-direction:row;align-items:center;justify-content:space-between;gap:18px;background:var(--pgc,#F4EEE6);border-radius:20px 20px 0 0}
 .pg.l .ch{display:flex;flex-direction:column;gap:5px;min-width:0}
 .pg.w{border-radius:0 0 20px 20px;animation:pgIn .45s cubic-bezier(.2,.8,.3,1) both}
-@keyframes pgIn{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
-/* 中缝书页折痕 */
-.crease{position:relative;height:24px;flex:none;z-index:1;background:linear-gradient(180deg,var(--pgc,#F4EEE6) 0%,rgba(28,35,66,.15) 45%,rgba(255,255,255,.96) 62%,#fff 100%)}
-.crease::before{content:"";position:absolute;left:16px;right:16px;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(28,35,66,.18) 10%,rgba(28,35,66,.26) 50%,rgba(28,35,66,.18) 90%,transparent)}
-.crease::after{content:"";position:absolute;left:24px;right:24px;top:calc(50% + 2px);height:9px;background:linear-gradient(180deg,rgba(28,35,66,.09),transparent);filter:blur(3px)}
-.crease i{position:absolute;right:0;top:0;width:36px;height:100%;background:linear-gradient(135deg,var(--pgc,#F4EEE6) 0 48%,rgba(28,35,66,.18) 50%,#fff 54% 100%);box-shadow:-4px 0 10px -4px rgba(28,35,66,.16)}
+@keyframes pgIn{from{opacity:.45;transform:translateX(6px)}to{opacity:1;transform:none}}
 .pg .no{font-family:var(--f-display);font-size:15px;color:var(--muted)}
 .pg .big{font-family:var(--f-cn-display);font-weight:900;font-size:clamp(25px,2.4vw,34px);line-height:1.12;white-space:pre-line}
 .pg .yr{font-family:var(--f-hand);font-size:22px;color:var(--accent)}
@@ -251,10 +247,10 @@ body.flat #gl,body.flat #labels{display:none}
 .pg .notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .pg .notes span{font-family:var(--f-hand-cn);font-size:14px;padding:4px 10px;background:var(--lime);rotate:-2deg;box-shadow:0 3px 8px rgba(28,35,66,.1)}
 .pg .notes span:nth-child(2){background:#F9C6CC;rotate:2deg}
-.flip{position:absolute;left:0;right:0;top:50%;height:50%;background:linear-gradient(180deg,#f6f1ea 0%,#fff 18%);transform-origin:top center;border-radius:0 0 20px 20px;z-index:4;backface-visibility:hidden;animation:flip .55s cubic-bezier(.34,.06,.26,1) forwards;box-shadow:0 -10px 24px rgba(28,35,66,.13)}
-.flip.back{top:0;height:50%;transform-origin:bottom center;border-radius:20px 20px 0 0;background:linear-gradient(0deg,#f6f1ea 0%,#fff 18%);animation-name:flipb;box-shadow:0 10px 24px rgba(28,35,66,.13)}
-@keyframes flip{0%{transform:rotateX(0);opacity:.98}70%{transform:rotateX(-76deg);opacity:.7}100%{transform:rotateX(-92deg);opacity:0}}
-@keyframes flipb{0%{transform:rotateX(0);opacity:.98}70%{transform:rotateX(76deg);opacity:.7}100%{transform:rotateX(92deg);opacity:0}}
+.flip{position:absolute;right:0;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#f3ede4 0%,#fff 22%);transform-origin:left center;border-radius:0 22px 22px 0;z-index:5;backface-visibility:hidden;animation:flip .6s cubic-bezier(.36,.08,.24,1) forwards;box-shadow:-10px 0 24px rgba(28,35,66,.14)}
+.flip.back{left:0;right:auto;transform-origin:right center;border-radius:16px 0 0 16px;background:linear-gradient(270deg,#f3ede4 0%,#fff 22%);animation-name:flipb;box-shadow:10px 0 24px rgba(28,35,66,.14)}
+@keyframes flip{0%{transform:rotateY(0);opacity:.98}70%{transform:rotateY(-78deg);opacity:.75}100%{transform:rotateY(-95deg);opacity:0}}
+@keyframes flipb{0%{transform:rotateY(0);opacity:.98}70%{transform:rotateY(78deg);opacity:.75}100%{transform:rotateY(95deg);opacity:0}}
 .bnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
 .bnav button{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700}
 .bnav button:disabled{opacity:.3}
@@ -499,7 +495,10 @@ body.flat #gl,body.flat #labels{display:none}
   .toc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
   .toc .tt{display:none}
   .toc button{flex:none}
+  .spread::before,.spread::after{display:none}
   .pg,.pg.l{padding:18px 20px}
+  .pg.l{border-radius:20px 20px 0 0}
+  .pg.w{border-radius:0 0 20px 20px}
   .pg.l .pic{width:96px;max-width:96px}
   .wk,.wk.full{grid-column:1/-1}
   .wk.feat{flex-direction:column}
@@ -1563,13 +1562,7 @@ const INIT = {
     const items = (m.data || {}).items || []; let cur = 0;
     const tints = ["#F4EEE6", "#E2E9F6", "#FBE0E2", "#EEF8C9", "#E9DDF5", "#FFE3CF"];
     const draw = (dir) => { const it = items[cur] || {};
-      sp.innerHTML = `<div class="pg l" style="--pgc:${tints[cur % tints.length]}"><div class="ch"><span class="no">Chapter ${pad2(cur + 1)}</span><div class="big">${esc(it.org || "")}</div><div class="yr">${esc(it.yr || "")}</div></div><div class="pic">${pic(it.pic)}</div></div><div class="crease" style="--pgc:${tints[cur % tints.length]}"><i></i></div><div class="pg w"><span class="no">做了什么 · What I did</span><h4>${esc(it.title || "")}</h4>${it.desc ? `<p style="margin:0;color:#4a5170">${esc(it.desc)}</p>` : ""}<ul>${(it.pts || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul>${(it.reflect || []).length ? `<div class="reflect"><div class="rh">工作复盘 · Problem & Solution</div><ul>${it.reflect.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}<div class="notes">${String(it.note || "").split(/\s*·\s*/).filter(Boolean).slice(0, 3).map(n => `<span>${esc(n)}</span>`).join("")}</div></div>${dir ? `<div class="flip${dir < 0 ? " back" : ""}"></div>` : ""}`;
-      const fl = sp.querySelector(".flip");
-      if (fl) {
-        const cr = sp.querySelector(".crease"), y = cr.offsetTop + cr.offsetHeight / 2, h = sp.offsetHeight;
-        fl.style.top = dir > 0 ? y + "px" : "0px";
-        fl.style.height = (dir > 0 ? h - y : y) + "px";
-      }
+      sp.innerHTML = `<div class="pg l" style="--pgc:${tints[cur % tints.length]}"><div class="ch"><span class="no">Chapter ${pad2(cur + 1)}</span><div class="big">${esc(it.org || "")}</div><div class="yr">${esc(it.yr || "")}</div></div><div class="pic">${pic(it.pic)}</div></div><div class="pg w"><span class="no">做了什么 · What I did</span><h4>${esc(it.title || "")}</h4>${it.desc ? `<p style="margin:0;color:#4a5170">${esc(it.desc)}</p>` : ""}<ul>${(it.pts || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul>${(it.reflect || []).length ? `<div class="reflect"><div class="rh">工作复盘 · Problem & Solution</div><ul>${it.reflect.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}<div class="notes">${String(it.note || "").split(/\s*·\s*/).filter(Boolean).slice(0, 3).map(n => `<span>${esc(n)}</span>`).join("")}</div></div>${dir ? `<div class="flip${dir < 0 ? " back" : ""}"></div>` : ""}`;
       root.querySelectorAll(".toc button").forEach((b, i) => b.classList.toggle("on", i === cur));
       root.querySelector("#bprev").disabled = cur === 0; root.querySelector("#bnext").disabled = cur === items.length - 1;
       root.querySelector("#bpno").textContent = `${cur + 1} / ${items.length}`; };
